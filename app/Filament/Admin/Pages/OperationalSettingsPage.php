@@ -6,6 +6,7 @@ namespace App\Filament\Admin\Pages;
 
 use App\Models\User;
 use App\Services\OperationalSettingsService;
+use Filament\Actions\Action;
 use Filament\Forms;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
@@ -52,11 +53,54 @@ class OperationalSettingsPage extends Page implements HasForms
         $this->form->fill($settings->all());
     }
 
+    /**
+     * @return array<Action>
+     */
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('preview_coming_soon')
+                ->label('Vista previa Coming Soon')
+                ->icon('heroicon-o-sparkles')
+                ->color('gray')
+                ->url(static fn (): string => route('site.coming-soon'))
+                ->openUrlInNewTab(),
+
+            Action::make('preview_live_site')
+                ->label('Ver sitio completo')
+                ->icon('heroicon-o-globe-alt')
+                ->color('gray')
+                ->url(static fn (): string => route('home', ['preview' => 1]))
+                ->openUrlInNewTab(),
+        ];
+    }
+
     public function form(Form $form): Form
     {
         return $form
             ->statePath('data')
             ->schema([
+                Forms\Components\Section::make('Sitio Web Público y Modo Lanzamiento')
+                    ->description('Controla si el dominio público muestra el sitio comercial completo o la landing dinámica de Próximamente (Coming Soon).')
+                    ->icon('heroicon-o-globe-alt')
+                    ->schema([
+                        Forms\Components\Grid::make(2)
+                            ->schema([
+                                Forms\Components\Toggle::make('enable_coming_soon')
+                                    ->label('Activar Landing "Coming Soon" (Próximamente)')
+                                    ->helperText('Cuando está activo, los visitantes del sitio público verán la portada de lanzamiento. Los paneles /portal y /backoffice siguen funcionando con normalidad.')
+                                    ->live()
+                                    ->inline(false),
+
+                                Forms\Components\DateTimePicker::make('coming_soon_launch_date')
+                                    ->label('Fecha estimada de lanzamiento (Opcional)')
+                                    ->helperText('Si defines una fecha futura, la landing mostrará una cuenta regresiva en vivo (días, horas, minutos y segundos).')
+                                    ->seconds(false)
+                                    ->placeholder('Ej. Selecciona fecha y hora de apertura')
+                                    ->visible(static fn (Get $get): bool => (bool) $get('enable_coming_soon')),
+                            ]),
+                    ]),
+
                 Forms\Components\Section::make('Operación en Bodega y Guías Propias')
                     ->description('Activa o desactiva módulos propios de bodega. Mientras operes 100% con ControlBox, pueden permanecer deshabilitados.')
                     ->icon('heroicon-o-wrench-screwdriver')
@@ -122,8 +166,8 @@ class OperationalSettingsPage extends Page implements HasForms
             $settings->update($state, $operator);
 
             Notification::make()
-                ->title('Configuración operativa actualizada')
-                ->body('Los menús y permisos operativos se actualizaron inmediatamente.')
+                ->title('Configuración actualizada')
+                ->body('Los ajustes del sitio web y módulos operativos se aplicaron inmediatamente.')
                 ->icon('heroicon-o-check-circle')
                 ->success()
                 ->send();

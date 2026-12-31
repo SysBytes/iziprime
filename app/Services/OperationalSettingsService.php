@@ -20,6 +20,8 @@ final class OperationalSettingsService
      * @var array<string, bool|string>
      */
     public const array DEFAULTS = [
+        'enable_coming_soon' => false,
+        'coming_soon_launch_date' => '',
         'enable_warehouse_scanner' => false,
         'enable_own_guides' => false,
         'enable_controlbox_excel' => true,
@@ -61,6 +63,16 @@ final class OperationalSettingsService
         } catch (Throwable) {
             return self::DEFAULTS;
         }
+    }
+
+    public function comingSoonEnabled(): bool
+    {
+        return (bool) ($this->all()['enable_coming_soon'] ?? false);
+    }
+
+    public function comingSoonLaunchDate(): string
+    {
+        return (string) ($this->all()['coming_soon_launch_date'] ?? '');
     }
 
     public function warehouseScannerEnabled(): bool

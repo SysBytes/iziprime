@@ -1,0 +1,777 @@
+/* IZIPRIME Logistics — Landing Coming Soon dinámica (inspirada en el Hero 4K WebGL) */
+:root {
+    color-scheme: dark;
+    --bg: #030d1f;
+    --ink: #eef6ff;
+    --mute: #cfe0f5;
+    --acc: #7DA0CA;
+    --acc-bright: #9ec0e8;
+    --warm: #ff8a3d;
+    --line: rgba(255, 255, 255, 0.16);
+    --glass: rgba(5, 32, 76, 0.68);
+    --glass-strong: rgba(4, 24, 58, 0.82);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 Inter, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Archivo, Inter, sans-serif;
+    margin: 0;
+    line-height: 1.03;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--acc);
+    outline-offset: 3px;
+}
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+/* Escenario fijo de fondo: video 4K WebGL + HUD aeronáutico + velo atmosférico */
+#cs-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: #020b1a;
+}
+
+#cs-gl,
+#cs-hud {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.cs-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(68% 65% at 24% 48%, rgba(2, 16, 36, 0.82), rgba(2, 16, 36, 0.36) 65%, rgba(2, 16, 36, 0.58)),
+        linear-gradient(180deg, rgba(2, 14, 34, 0.72) 0%, rgba(4, 24, 58, 0.32) 38%, rgba(3, 18, 44, 0.62) 78%, rgba(2, 12, 28, 0.88) 100%);
+}
+
+/* Contenedor principal en primer plano */
+.cs-shell {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(24px, 3.5vh, 40px);
+    padding: clamp(16px, 2.5vw, 28px) clamp(18px, 4.5vw, 56px);
+}
+
+/* Barra superior */
+.cs-bar {
+    width: min(1280px, 100%);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.cs-word {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.lg {
+    display: block;
+    height: auto;
+    overflow: visible;
+}
+
+.cs-lg-bar {
+    width: clamp(112px, 11vw, 138px);
+    filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.45));
+}
+
+.cs-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cs-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background: rgba(2, 16, 36, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font: 600 12px/1 Inter, sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e4f0ff;
+}
+
+.cs-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3ccf6e;
+    box-shadow: 0 0 0 0 rgba(60, 207, 110, 0.65);
+    animation: csPulse 1.9s infinite;
+}
+
+@keyframes csPulse {
+    to {
+        box-shadow: 0 0 0 9px rgba(60, 207, 110, 0);
+    }
+}
+
+.ib {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(2, 16, 36, 0.52);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.ib:hover {
+    transform: translateY(-2px);
+    border-color: var(--acc);
+    background: rgba(14, 54, 114, 0.72);
+}
+
+.ib svg {
+    width: 20px;
+    height: 20px;
+}
+
+.cs-top-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff;
+    text-decoration: none;
+    font: 600 14px Inter, sans-serif;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.cs-top-cta:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.42);
+    transform: translateY(-1px);
+}
+
+/* Cuerpo central: mensaje de lanzamiento + consola interactiva en cristal */
+.cs-main {
+    width: min(1280px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+}
+
+.cs-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    animation: csRise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes csRise {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+}
+
+.cs-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 14px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(125, 160, 202, 0.16);
+    border: 1px solid rgba(125, 160, 202, 0.38);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font: 800 12px/1 Archivo, sans-serif;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #dbeaff;
+}
+
+.cs-kicker::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid var(--warm);
+    border-right: 2px solid var(--warm);
+    transform: rotate(45deg);
+}
+
+.cs-title {
+    font-size: clamp(32px, 4.5vw, 60px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    color: #fff;
+    text-shadow: 0 6px 34px rgba(0, 0, 0, 0.5);
+    text-wrap: balance;
+}
+
+.cs-title .o {
+    background: linear-gradient(90deg, #8fb6e2, #d4e8ff, #7DA0CA);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.cs-lead {
+    margin: 16px 0 0;
+    max-width: 600px;
+    font-size: clamp(15.5px, 1.25vw, 18px);
+    line-height: 1.6;
+    color: #dbe9fa;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+}
+
+/* Cuenta regresiva dinámica (cuando hay fecha configurada en Backoffice) */
+.cs-countdown {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(72px, 96px));
+    gap: 10px;
+}
+
+.cs-countdown[hidden] {
+    display: none;
+}
+
+.cs-cd-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 10px 11px;
+    border-radius: 18px;
+    background: rgba(5, 32, 76, 0.64);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 16px 38px rgba(1, 10, 26, 0.35);
+}
+
+.cs-cd-cell b {
+    font: 800 clamp(26px, 2.8vw, 36px)/1 Archivo, sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+    letter-spacing: -0.01em;
+}
+
+.cs-cd-cell span {
+    margin-top: 5px;
+    font: 600 10.5px/1 Inter, sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #b7d0ec;
+}
+
+/* Telemetría dinámica de preparación / operación activa */
+.cs-flight {
+    margin-top: 24px;
+    width: min(600px, 100%);
+    padding: 16px 18px;
+    border-radius: 22px;
+    background: rgba(4, 24, 58, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 48px rgba(1, 10, 26, 0.35);
+}
+
+.cs-flight-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #b9d2ee;
+}
+
+.cs-flight-route {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-family: Archivo, sans-serif;
+    font-weight: 800;
+}
+
+.cs-flight-route i {
+    font-style: normal;
+    color: var(--warm);
+}
+
+.cs-bar-track {
+    position: relative;
+    height: 4px;
+    margin: 12px 0 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+
+.cs-bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--cs-prog, 78%);
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--acc), var(--warm));
+    box-shadow: 0 0 14px rgba(255, 138, 61, 0.6);
+    transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cs-stages {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.cs-stage-btn {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    padding: 9px 10px;
+    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+}
+
+.cs-stage-btn:hover {
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.cs-stage-btn.on {
+    background: rgba(125, 160, 202, 0.22);
+    border-color: rgba(158, 192, 232, 0.55);
+}
+
+.cs-stage-btn small {
+    display: block;
+    font: 800 10px/1 Archivo, sans-serif;
+    letter-spacing: 0.08em;
+    color: var(--warm);
+    text-transform: uppercase;
+}
+
+.cs-stage-btn b {
+    display: block;
+    margin-top: 4px;
+    font: 600 12.5px/1.2 Inter, sans-serif;
+    color: #fff;
+}
+
+.cs-stage-note {
+    margin: 11px 0 0;
+    font-size: 13.5px;
+    color: #d6e6f8;
+}
+
+/* Chips de respaldo */
+.cs-chips {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cs-chips span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(2, 16, 36, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font: 500 13px/1.2 Inter, sans-serif;
+    color: #e3effd;
+}
+
+.cs-chips span i {
+    font-style: normal;
+    color: var(--acc-bright);
+    font-weight: 700;
+}
+
+/* Consola derecha en vidrio esmerilado (hereda estética de .panel del hero) */
+.cs-panel {
+    width: 100%;
+    max-width: 490px;
+    margin-left: auto;
+    padding: clamp(22px, 3.2vw, 32px);
+    border-radius: 28px;
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(18px) saturate(1.25);
+    -webkit-backdrop-filter: blur(18px) saturate(1.25);
+    box-shadow: 0 32px 84px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    animation: csRise 0.95s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.cs-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(2, 14, 34, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 20px;
+}
+
+.cs-tabs button {
+    flex: 1;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(226, 238, 252, 0.74);
+    font: 600 13.5px Inter, sans-serif;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.cs-tabs button:hover {
+    color: #fff;
+}
+
+.cs-tabs button[aria-selected="true"] {
+    background: linear-gradient(135deg, #245799, #3b73b8);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(2, 12, 28, 0.35);
+}
+
+.cs-pane[hidden] {
+    display: none;
+}
+
+.cs-pane h2 {
+    font-size: clamp(22px, 2.3vw, 28px);
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.cs-pane h2 .o {
+    color: var(--acc-bright);
+}
+
+.cs-pane > p {
+    margin: 8px 0 18px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #d2e3f6;
+}
+
+.cs-fields {
+    display: grid;
+    gap: 12px;
+}
+
+.cs-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.cs-field label {
+    font: 600 12.5px Inter, sans-serif;
+    color: #dceafa;
+    letter-spacing: 0.02em;
+}
+
+.cs-field input,
+.cs-field select {
+    height: 48px;
+    width: 100%;
+    padding: 0 15px;
+    border-radius: 13px;
+    border: 1px solid rgba(201, 218, 238, 0.85);
+    background: rgba(255, 255, 255, 0.96);
+    color: #0b1c36;
+    font: 500 15px Inter, sans-serif;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cs-field input::placeholder {
+    color: #6d829e;
+}
+
+.cs-field input:focus,
+.cs-field select:focus {
+    outline: none;
+    border-color: var(--acc-bright);
+    box-shadow: 0 0 0 3px rgba(125, 160, 202, 0.38);
+}
+
+.cs-actions {
+    margin-top: 16px;
+    display: grid;
+    gap: 10px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 0;
+    cursor: pointer;
+    text-decoration: none;
+    font: 600 15.5px Inter, sans-serif;
+    transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+}
+
+.btn.acc {
+    background: linear-gradient(135deg, #7DA0CA, #a9c8ec);
+    color: #061833;
+    box-shadow: 0 12px 28px rgba(5, 20, 46, 0.38);
+}
+
+.btn.acc:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.btn.ghost {
+    min-height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.06);
+    color: #eaf3ff;
+    font-size: 14px;
+}
+
+.btn.ghost:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.cs-panel-foot {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: #bfd4ec;
+}
+
+.cs-panel-foot a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Pie de página con sellos oficiales y contacto */
+.cs-foot {
+    width: min(1280px, 100%);
+    margin: 0 auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+    font-size: 13.5px;
+    color: #c9ddf4;
+}
+
+.cs-foot-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+}
+
+.cs-foot-meta p {
+    margin: 0;
+}
+
+.cs-foot-meta a {
+    color: #eef6ff;
+    text-decoration: none;
+}
+
+.cs-foot-meta a:hover {
+    text-decoration: underline;
+}
+
+.cs-seals {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.cs-seals .cs-pay {
+    height: 32px;
+    width: auto;
+    padding: 7px 11px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.cs-seals .cs-ach {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1b4b8c;
+    font: 700 12px Inter, sans-serif;
+}
+
+.cs-seals .cs-tsa {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 2px;
+    box-shadow: 0 4px 14px rgba(2, 16, 36, 0.35);
+}
+
+/* Adaptación responsive */
+@media (max-width: 1020px) {
+    .cs-main {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .cs-panel {
+        max-width: 580px;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 680px) {
+    .cs-shell {
+        padding: 16px 18px 22px;
+        gap: 24px;
+    }
+
+    .cs-top-cta {
+        display: none;
+    }
+
+    .cs-live {
+        font-size: 10.5px;
+        padding: 0 11px;
+        min-height: 34px;
+    }
+
+    .cs-title {
+        font-size: clamp(27px, 7.8vw, 36px);
+    }
+
+    .cs-countdown {
+        width: 100%;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .cs-cd-cell {
+        padding: 11px 6px 9px;
+        border-radius: 14px;
+    }
+
+    .cs-stages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cs-panel {
+        padding: 20px 18px;
+        border-radius: 22px;
+    }
+
+    .cs-foot {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-copy,
+    .cs-panel,
+    .cs-dot {
+        animation: none !important;
+    }
+
+    .cs-bar-fill,
+    .btn,
+    .ib,
+    .cs-top-cta {
+        transition: none !important;
+    }
+}
