@@ -70,7 +70,7 @@ class OperationalSettingsPage extends Page implements HasForms
 
                                 Forms\Components\Toggle::make('enable_own_guides')
                                     ->label('Habilitar Generación de Guías Propias y Consolidación Manual')
-                                    ->helperText('Activa la creación manual de consolidaciones y la generación de guías propias (IZPCO-XXXXX) en /admin.')
+                                    ->helperText('Activa la creación manual de consolidaciones y la generación de guías propias (IZPCO-XXXXX) en /backoffice.')
                                     ->inline(false),
                             ]),
                     ]),

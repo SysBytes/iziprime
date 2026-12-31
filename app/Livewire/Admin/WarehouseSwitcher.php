@@ -41,7 +41,7 @@ class WarehouseSwitcher extends Component
             ->info()
             ->send();
 
-        $this->redirect(request()->header('Referer') ?: url('/admin'), navigate: false);
+        $this->redirect(request()->header('Referer') ?: url('/backoffice'), navigate: false);
     }
 
     public function render(ActiveWarehouseService $warehouseService): View

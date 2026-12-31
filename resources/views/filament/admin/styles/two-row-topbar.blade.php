@@ -38,12 +38,12 @@
     }
 
     /* Separador visual debajo de Configuración (antes de las herramientas exclusivas de Developer) */
-    .fi-topbar .fi-dropdown-list-item[href*="/admin/system-errors"] {
+    .fi-topbar .fi-dropdown-list-item[href*="/backoffice/system-errors"] {
         position: relative;
         margin-top: 0.75rem;
     }
 
-    .fi-topbar .fi-dropdown-list-item[href*="/admin/system-errors"]::before {
+    .fi-topbar .fi-dropdown-list-item[href*="/backoffice/system-errors"]::before {
         content: '';
         position: absolute;
         top: -0.375rem;
@@ -53,7 +53,7 @@
         pointer-events: none;
     }
 
-    .fi-sidebar-item:has(a[href*="/admin/system-errors"]) {
+    .fi-sidebar-item:has(a[href*="/backoffice/system-errors"]) {
         margin-top: 0.5rem;
         padding-top: 0.5rem;
         border-top: 1px solid #e2e8f0;

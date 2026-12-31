@@ -67,7 +67,7 @@ class CreateDeveloperUserCommand extends Command
         $this->line("  Nombre: {$developer->name}");
         $this->line("  Correo: {$developer->email}");
         $this->line('  Rol:    Developer (único en el sistema)');
-        $this->line('  Acceso: ' . url('/admin/login'));
+        $this->line('  Acceso: ' . url('/backoffice/login'));
 
         return self::SUCCESS;
     }

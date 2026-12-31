@@ -146,7 +146,7 @@ class UserResource extends Resource
         return $form
             ->schema([
                 Forms\Components\Section::make('Usuario Interno del Sistema')
-                    ->description('Gestiona administradores y operadores de bodega con acceso a /admin.')
+                    ->description('Gestiona administradores y operadores de bodega con acceso a /backoffice.')
                     ->icon('heroicon-o-user-circle')
                     ->schema([
                         Forms\Components\Grid::make(3)

@@ -86,7 +86,7 @@ final class ArtisanMaintenanceService
                     'key' => 'route_cache',
                     'title' => 'Cachear Rutas',
                     'cli' => 'php artisan route:cache',
-                    'description' => 'Acelera la resolución de todas las rutas web y de los paneles /admin y /portal.',
+                    'description' => 'Acelera la resolución de todas las rutas web y de los paneles /backoffice y /portal.',
                     'color' => 'gray',
                     'requires_confirmation' => false,
                 ],

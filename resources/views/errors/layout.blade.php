@@ -4,14 +4,14 @@
     if (! in_array($resolvedPanel, ['admin', 'portal'], true)) {
         try {
             $path = trim(request()->path(), '/');
-            $resolvedPanel = str_starts_with($path, 'admin') ? 'admin' : 'portal';
+            $resolvedPanel = str_starts_with($path, 'backoffice') ? 'admin' : 'portal';
         } catch (\Throwable) {
             $resolvedPanel = 'portal';
         }
     }
 
     $isAdminContext = $resolvedPanel === 'admin';
-    $homeUrl = $isAdminContext ? url('/admin') : url('/');
+    $homeUrl = $isAdminContext ? url('/backoffice') : url('/');
     $homeLabel = 'Ir al inicio';
     $logoUrl = file_exists(public_path('logo-iziprime.png')) ? asset('logo-iziprime.png') : null;
 
