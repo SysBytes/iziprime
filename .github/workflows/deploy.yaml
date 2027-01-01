@@ -21,12 +21,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
 
       - run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-            npm run build
+         if [ -f package-lock.json ]; then
+            npm ci && npm run build
+          elif [ -f package.json ]; then
+            npm install && npm run build
           fi
 
       - name: Configure SSH
