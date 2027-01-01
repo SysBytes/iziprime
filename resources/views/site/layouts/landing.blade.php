@@ -44,11 +44,11 @@
             rel="stylesheet"
         >
 
-        <link rel="stylesheet" href="{{ asset('site/css/base.css') }}">
-        <link rel="stylesheet" href="{{ asset('site/css/hero.css') }}">
-        <link rel="stylesheet" href="{{ asset('site/css/components.css') }}">
-        <link rel="stylesheet" href="{{ asset('site/css/sections.css') }}">
-        <link rel="stylesheet" href="{{ asset('site/css/light.css') }}">
+        <link rel="stylesheet" href="{{ asset('site/css/base.css') }}?v={{ filemtime(public_path('site/css/base.css')) }}">
+        <link rel="stylesheet" href="{{ asset('site/css/hero.css') }}?v={{ filemtime(public_path('site/css/hero.css')) }}">
+        <link rel="stylesheet" href="{{ asset('site/css/components.css') }}?v={{ filemtime(public_path('site/css/components.css')) }}">
+        <link rel="stylesheet" href="{{ asset('site/css/sections.css') }}?v={{ filemtime(public_path('site/css/sections.css')) }}">
+        <link rel="stylesheet" href="{{ asset('site/css/light.css') }}?v={{ filemtime(public_path('site/css/light.css')) }}">
 
         @stack('structured-data')
     </head>
@@ -62,9 +62,9 @@
 
         @include('site.partials.footer')
 
-        <script src="{{ asset('site/js/map-data.js') }}" defer></script>
-        <script src="{{ asset('site/js/main.js') }}" defer></script>
-        <script src="{{ asset('site/js/hero.js') }}" defer></script>
-        <script src="{{ asset('site/js/effects.js') }}" defer></script>
+        <script src="{{ asset('site/js/map-data.js') }}?v={{ filemtime(public_path('site/js/map-data.js')) }}" defer></script>
+        <script src="{{ asset('site/js/main.js') }}?v={{ filemtime(public_path('site/js/main.js')) }}" defer></script>
+        <script src="{{ asset('site/js/hero.js') }}?v={{ filemtime(public_path('site/js/hero.js')) }}" defer></script>
+        <script src="{{ asset('site/js/effects.js') }}?v={{ filemtime(public_path('site/js/effects.js')) }}" defer></script>
     </body>
 </html>

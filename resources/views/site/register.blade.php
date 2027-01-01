@@ -110,5 +110,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('site/js/registro.js') }}" defer></script>
+    <script src="{{ asset('site/js/registro.js') }}?v={{ filemtime(public_path('site/js/registro.js')) }}" defer></script>
 @endpush

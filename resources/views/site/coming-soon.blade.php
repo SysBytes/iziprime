@@ -20,7 +20,7 @@
             rel="stylesheet"
         >
 
-        <link rel="stylesheet" href="{{ asset('site/css/coming-soon.css') }}">
+        <link rel="stylesheet" href="{{ asset('site/css/coming-soon.css') }}?v={{ filemtime(public_path('site/css/coming-soon.css')) }}">
     </head>
     <body>
         @include('site.partials.logo-symbol')
@@ -332,6 +332,6 @@
             </footer>
         </div>
 
-        <script src="{{ asset('site/js/coming-soon.js') }}" defer></script>
+        <script src="{{ asset('site/js/coming-soon.js') }}?v={{ filemtime(public_path('site/js/coming-soon.js')) }}" defer></script>
     </body>
 </html>

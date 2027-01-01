@@ -15,7 +15,7 @@
             rel="stylesheet"
         >
 
-        <link rel="stylesheet" href="{{ asset('site/css/registro.css') }}">
+        <link rel="stylesheet" href="{{ asset('site/css/registro.css') }}?v={{ filemtime(public_path('site/css/registro.css')) }}">
     </head>
     <body>
         @include('site.partials.logo-symbol')
