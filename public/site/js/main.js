@@ -8,7 +8,8 @@ const wa = () => { const m='Hola IZIPRIME, quiero cotizar un envío. Mercancía:
 ['q-cat','q-lb','q-city'].forEach(i=>$(i).addEventListener('input',wa)); wa();
 const tab = n => { [1,2].forEach(k=>{ $('t'+k).setAttribute('aria-selected', k===n); $('p'+k).hidden = k!==n; }); };
 $('t1').onclick=()=>tab(1); $('t2').onclick=()=>tab(2);
-['rastreo-panel','p1','p2'].forEach(i=>$(i).addEventListener('submit',e=>e.preventDefault()));
+$('p2').addEventListener('submit',e=>e.preventDefault());
+['rastreo-panel','p1'].forEach(id=>{ const f=$(id); f&&f.addEventListener('submit',e=>{ const i=f.querySelector('input[name="nrogui"]'); if(i){ i.value=i.value.trim(); if(!i.value){ e.preventDefault(); i.focus(); } } }); });
 const DOTS=window.IZI_DOTS;
 const LV=DOTS.map(([st,l0,a1,nx,ny,b64])=>{ const bin=atob(b64), pts=[]; for(let k=0;k<nx*ny;k++){ const v=(bin.charCodeAt(k>>2)>>((k&3)*2))&3; if(v) pts.push(l0+(k%nx+.5)*st, a1-((k/nx|0)+.5)*st, v); } return {st,l0,l1:l0+nx*st,a0:a1-ny*st,a1,pts}; });
 const cv=$('map'), pop=$('pop'), mapw=cv.parentNode, hint=$('mhint');

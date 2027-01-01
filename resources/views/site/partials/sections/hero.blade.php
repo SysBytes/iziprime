@@ -29,22 +29,32 @@
         </button>
 
         <div class="ov" id="track">
-            <form class="panel" id="rastreo-panel" autocomplete="off">
+            <form
+                class="panel"
+                id="rastreo-panel"
+                name="form1"
+                method="post"
+                action="https://cbone.controlbox.net/iziprimeandlogistics/cbone/app/rastreo/rastreo.asp"
+                target="_blank"
+                autocomplete="off"
+            >
                 <h2 class="ph1">Rastrea tu <span class="o">paquete</span></h2>
                 <p>Escribe tu número de envío y mira en qué va tu carga.</p>
 
+                <input type="hidden" name="ffw" value="00001">
+
                 <div class="row">
                     <label for="guia" class="sr">Número de envío</label>
-                    <input id="guia" type="text" placeholder="Número de envío">
-                    <a
-                        class="btn acc"
-                        id="go"
-                        href="https://iziprime.co/rastreo/"
-                        target="_blank"
-                        rel="noopener"
+                    <input
+                        id="guia"
+                        name="nrogui"
+                        type="text"
+                        placeholder="Número de envío"
+                        required
                     >
+                    <button class="btn acc" id="go" type="submit" name="Submit" value="Rastrear">
                         Rastrear
-                    </a>
+                    </button>
                 </div>
 
                 <div class="small">Te llevamos al rastreo de IZIPRIME.</div>

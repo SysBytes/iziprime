@@ -408,7 +408,13 @@ void main(){vec2 f=vec2(gl_FragCoord.x,C.y-gl_FragCoord.y);vec2 uv=(f-R.xy)/R.zw
     guideInput?.addEventListener('input', updateTrackWhatsApp);
     updateTrackWhatsApp();
 
-    ['cs-p1', 'cs-p2'].forEach((id) => {
-        document.getElementById(id)?.addEventListener('submit', (e) => e.preventDefault());
+    document.getElementById('cs-p1')?.addEventListener('submit', (e) => e.preventDefault());
+    document.getElementById('cs-p2')?.addEventListener('submit', (e) => {
+        if (!guideInput) return;
+        guideInput.value = guideInput.value.trim();
+        if (!guideInput.value) {
+            e.preventDefault();
+            guideInput.focus();
+        }
     });
 })();

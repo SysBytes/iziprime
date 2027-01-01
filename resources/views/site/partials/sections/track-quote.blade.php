@@ -80,12 +80,27 @@
                 <button type="button" role="tab" id="t2" aria-selected="false">Cotizar</button>
             </div>
 
-            <form class="tabp" id="p1" autocomplete="off">
+            <form
+                class="tabp"
+                id="p1"
+                name="form1"
+                method="post"
+                action="https://cbone.controlbox.net/iziprimeandlogistics/cbone/app/rastreo/rastreo.asp"
+                target="_blank"
+                autocomplete="off"
+            >
+                <input type="hidden" name="ffw" value="00001">
                 <label for="guia2">Número de envío</label>
-                <input id="guia2" type="text" placeholder="Escribe tu número de envío">
-                <a class="btn acc" href="https://iziprime.co/rastreo/" target="_blank" rel="noopener">
+                <input
+                    id="guia2"
+                    name="nrogui"
+                    type="text"
+                    placeholder="Escribe tu número de envío"
+                    required
+                >
+                <button class="btn acc" type="submit" name="Submit" value="Rastrear">
                     Rastrear ahora
-                </a>
+                </button>
             </form>
 
             <form class="tabp" id="p2" hidden>

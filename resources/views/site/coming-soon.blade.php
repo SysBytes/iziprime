@@ -230,30 +230,49 @@
                         </div>
                     </form>
 
-                    <form class="cs-pane" id="cs-p2" role="tabpanel" aria-labelledby="cs-t2" autocomplete="off" hidden>
+                    <form
+                        class="cs-pane"
+                        id="cs-p2"
+                        name="form1"
+                        method="post"
+                        action="https://cbone.controlbox.net/iziprimeandlogistics/cbone/app/rastreo/rastreo.asp"
+                        target="_blank"
+                        role="tabpanel"
+                        aria-labelledby="cs-t2"
+                        autocomplete="off"
+                        hidden
+                    >
                         <h2>Rastrea tu <span class="o">carga</span></h2>
                         <p>
                             Si ya tienes mercancía viajando con IZIPRIME, consulta el estado actualizado de tu guía
                             o escríbenos para asistencia inmediata.
                         </p>
 
+                        <input type="hidden" name="ffw" value="00001">
+
                         <div class="cs-fields">
                             <div class="cs-field">
                                 <label for="cs-guide">Número de guía o envío</label>
-                                <input id="cs-guide" type="text" placeholder="Ej. BOG0168108039">
+                                <input
+                                    id="cs-guide"
+                                    name="nrogui"
+                                    type="text"
+                                    placeholder="Ej. BOG0168108039"
+                                    required
+                                >
                             </div>
                         </div>
 
                         <div class="cs-actions">
-                            <a
+                            <button
                                 class="btn acc"
                                 id="cs-track-btn"
-                                href="https://iziprime.co/rastreo/"
-                                target="_blank"
-                                rel="noopener"
+                                type="submit"
+                                name="Submit"
+                                value="Rastrear"
                             >
-                                Ir al rastreo de IZIPRIME ↗
-                            </a>
+                                Rastrear ahora ↗
+                            </button>
                             <a
                                 class="btn ghost"
                                 id="cs-track-wa"
